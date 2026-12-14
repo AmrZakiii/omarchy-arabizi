@@ -1,0 +1,17 @@
+The word counts in dictionary.tsv.idx.da are a
+local transformation of CAMeL Arabic Frequency Lists, DA release v1.0.
+
+Salam Khalifa, Go Inoue, Bashar Alhafni, Nurpeiis Baimukan, Houda Bouamor,
+and Nizar Habash. 2021. CAMeL Arabic Frequency Lists.
+https://github.com/CAMeL-Lab/Camel_Arabic_Frequency_Lists
+https://github.com/CAMeL-Lab/Camel_Arabic_Frequency_Lists/releases/tag/v1.0
+
+The source counts and this adapted file are licensed under Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Modification in 2026 for this Egyptian Arabizi keyboard
+The table retains words present in the Laren dictionary, aligns them to
+the compiled trie and encodes log(1 + count) in twelfths, with a maximum
+of 255 units per word. It includes multiple dialects. See DICTIONARY-LICENSE
+for the underlying word list and its sources.

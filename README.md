@@ -2,6 +2,9 @@
   <img src="docs/media/omarchy-arabizi.png" width="860" alt="Omarchy Arabizi. A blue 3 key becomes an orange ع key above the Nile in Cairo.">
 </p>
 
+> 🍎 **On a Mac?** This fork adds a macOS port: a command-line tool, a right-click Quick Action and a global ⌃⌥⌘A hotkey that turns selected Arabizi into Arabic in any app (even WhatsApp). See **[macos-port/](macos-port/)**.
+
+
 # Omarchy Arabizi
 
 Type Egyptian Arabic in Linux apps with the Latin letters and numbers you already use in chat. Your draft stays in Latin while you choose an Arabic spelling. Press **Space** to insert it.

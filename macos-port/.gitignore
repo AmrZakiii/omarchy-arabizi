@@ -1,0 +1,7 @@
+build/
+hotkey/build/
+/arabizi
+data/dictionary.tsv
+data/dictionary.tsv.idx
+data/dictionary.tsv.idx.da
+.DS_Store
