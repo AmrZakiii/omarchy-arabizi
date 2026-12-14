@@ -1,8 +1,18 @@
-# arabizi-mac
+<p align="center">
+  <img src="docs/images/banner.png" width="860" alt="Arabizi for macOS. Blue Control, Option, Command and A keycaps point to an orange ع keycap above the Nile at sunset.">
+</p>
+
+# Arabizi for macOS
 
 Convert Egyptian Arabizi (`3araby`, `saba7 el 5eir`) into Arabic script from the terminal or any Mac app.
 
+<p dir="rtl" lang="ar-EG">اكتب فرانكو في أي برنامج على الماك، حدده، ودوس ⌃⌥⌘A يتحول عربي.</p>
+
 macOS port of [omarchy-arabizi](https://github.com/salemsayed/omarchy-arabizi) by salemsayed (Light mode).
+
+<p align="center">
+  <img src="docs/images/hotkey-demo.gif" width="760" alt="TextEdit: typing Saba7 el 5eir ya 7abibi, ezayak?, selecting it and pressing Control-Option-Command-A turns it into صباح الخير يا حبيبي، إزيك؟">
+</p>
 
 ## Demo
 

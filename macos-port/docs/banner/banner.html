@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arabizi for macOS — README Hero Banner</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1760px;
+    height: 880px;
+    overflow: hidden;
+    background: #faf1de;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .stage {
+    position: relative;
+    width: 1760px;
+    height: 880px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 980px 660px at 50% 62%, #fff9eb 0%, #faf0da 56%, #f1e0bc 100%);
+  }
+
+  .art-layer {
+    position: absolute;
+    inset: 0;
+    width: 1760px;
+    height: 880px;
+    display: block;
+  }
+
+  /* Left Typography Lockup */
+  .title-lockup {
+    position: absolute;
+    left: 82px;
+    top: 152px;
+    width: 620px;
+    z-index: 10;
+  }
+
+  .eyebrow {
+    font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.024em;
+    color: #0b1c48;
+    margin-left: 5px;
+    margin-bottom: -4px;
+  }
+
+  .eyebrow .word-for {
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+
+  .main-title {
+    font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: 174px;
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.046em;
+    color: #1d3fd8;
+    text-shadow: 0 3px 0 rgba(11, 28, 72, 0.08);
+  }
+
+  .arabic-subtitle-wrap {
+    margin-top: 22px;
+    margin-left: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .arabic-subtitle {
+    font-family: "SF Arabic Rounded", "SF Arabic", "Geeza Pro", "Baghdad", sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #0b1c48;
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+
+  .subtitle-accent {
+    width: 28px;
+    height: 5.5px;
+    border-radius: 3px;
+    background: #ef6820;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  /* Big Arabic Ain glyph optically centered on the sculpted top dish of the orange 3D keycap */
+  .ain-overlay {
+    position: absolute;
+    left: 1412px;
+    top: 194px;
+    width: 252px;
+    height: 266px;
+    z-index: 12;
+    transform: rotate(6deg);
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .ain-glyph {
+    font-family: "Geeza Pro", "SF Arabic", "Baghdad", sans-serif;
+    font-size: 144px;
+    font-weight: 700;
+    line-height: 1;
+    color: #0b1c48;
+    direction: rtl;
+    /* Optically centered inside the top keycap dish (above the thick 3D bottom chin) */
+    transform: translate(-2px, -41px);
+    text-shadow: 0 2px 0 rgba(255, 206, 150, 0.30);
+  }
+
+  /* Subtle tiled SVG feTurbulence paper/print grain overlay across the whole poster */
+  .grain-layer {
+    position: absolute;
+    inset: 0;
+    width: 1760px;
+    height: 880px;
+    z-index: 20;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.24;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- Main Vector Artwork Layer -->
+  <svg class="art-layer" viewBox="0 0 1760 880" width="1760" height="880" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Subtle warm sky glow behind the sun -->
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f8ca3c" stop-opacity="0.36"/>
+        <stop offset="55%" stop-color="#f7b93c" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#faf1de" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Sun disc gradient -->
+      <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fcd449"/>
+        <stop offset="68%" stop-color="#f7be2b"/>
+        <stop offset="100%" stop-color="#f19c24"/>
+      </linearGradient>
+
+      <!-- Nile river depth gradient -->
+      <linearGradient id="nileGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2249e2"/>
+        <stop offset="48%" stop-color="#1738be"/>
+        <stop offset="100%" stop-color="#0d237d"/>
+      </linearGradient>
+
+      <!-- Blue 3D sculpted keycap gradients -->
+      <linearGradient id="blueSkirt" x1="8%" y1="0%" x2="92%" y2="100%">
+        <stop offset="0%" stop-color="#3a65f8"/>
+        <stop offset="38%" stop-color="#1a3dc9"/>
+        <stop offset="100%" stop-color="#0a1d70"/>
+      </linearGradient>
+
+      <linearGradient id="blueBottomWall" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1432ae"/>
+        <stop offset="55%" stop-color="#0d2484"/>
+        <stop offset="100%" stop-color="#081657"/>
+      </linearGradient>
+
+      <linearGradient id="blueLeftBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5d84ff" stop-opacity="0.65"/>
+        <stop offset="100%" stop-color="#1f44de" stop-opacity="0"/>
+      </linearGradient>
+
+      <linearGradient id="blueFace" x1="14%" y1="4%" x2="86%" y2="96%">
+        <stop offset="0%" stop-color="#3c68ff"/>
+        <stop offset="52%" stop-color="#1f46e0"/>
+        <stop offset="100%" stop-color="#1636be"/>
+      </linearGradient>
+
+      <radialGradient id="blueDish" cx="40%" cy="30%" r="68%">
+        <stop offset="0%" stop-color="#6089ff" stop-opacity="0.32"/>
+        <stop offset="56%" stop-color="#1f46e0" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0a1c68" stop-opacity="0.24"/>
+      </radialGradient>
+
+      <!-- Orange 3D sculpted keycap gradients -->
+      <linearGradient id="orangeSkirt" x1="8%" y1="0%" x2="92%" y2="100%">
+        <stop offset="0%" stop-color="#ff8e3f"/>
+        <stop offset="42%" stop-color="#e35613"/>
+        <stop offset="100%" stop-color="#962b04"/>
+      </linearGradient>
+
+      <linearGradient id="orangeBottomWall" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#cf480d"/>
+        <stop offset="55%" stop-color="#a83406"/>
+        <stop offset="100%" stop-color="#7c2203"/>
+      </linearGradient>
+
+      <linearGradient id="orangeLeftBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffc085" stop-opacity="0.68"/>
+        <stop offset="100%" stop-color="#f2671d" stop-opacity="0"/>
+      </linearGradient>
+
+      <linearGradient id="orangeFace" x1="12%" y1="4%" x2="88%" y2="96%">
+        <stop offset="0%" stop-color="#ff9345"/>
+        <stop offset="46%" stop-color="#f3691f"/>
+        <stop offset="100%" stop-color="#dd4f0e"/>
+      </linearGradient>
+
+      <radialGradient id="orangeDish" cx="38%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#ffc187" stop-opacity="0.36"/>
+        <stop offset="55%" stop-color="#f3691f" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#8f2904" stop-opacity="0.24"/>
+      </radialGradient>
+
+      <!-- Soft grounded keycap shadows -->
+      <filter id="keyShadowSm" x="-25%" y="-20%" width="160%" height="170%">
+        <feDropShadow dx="5" dy="16" stdDeviation="10" flood-color="#0b1c48" flood-opacity="0.24"/>
+        <feDropShadow dx="1" dy="4" stdDeviation="2.5" flood-color="#0b1c48" flood-opacity="0.24"/>
+      </filter>
+
+      <filter id="keyShadowLg" x="-25%" y="-20%" width="160%" height="170%">
+        <feDropShadow dx="8" dy="22" stdDeviation="15" flood-color="#0b1c48" flood-opacity="0.27"/>
+        <feDropShadow dx="2" dy="7" stdDeviation="3.5" flood-color="#0b1c48" flood-opacity="0.22"/>
+      </filter>
+
+      <!-- Risograph tactile stipple texture for shaded 3D keycap flanks -->
+      <pattern id="risoDots" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="1.8" cy="1.8" r="0.95" fill="#0b1c48" fill-opacity="0.18"/>
+        <circle cx="5.2" cy="5.0" r="0.85" fill="#0b1c48" fill-opacity="0.14"/>
+        <circle cx="5.2" cy="1.6" r="0.55" fill="#fdf5e3" fill-opacity="0.10"/>
+      </pattern>
+
+      <!-- Reusable Chunky 3D Blue Mac Keycap Base (108 x 126) -->
+      <g id="blueKeycap">
+        <!-- Outer 3D molded skirt with subtle tapered trapezoid feel -->
+        <path d="M 22 0 L 86 0 C 98 0, 108 10, 108 22 L 108 102 C 108 116, 97 126, 84 126 L 24 126 C 11 126, 0 116, 0 102 L 0 22 C 0 10, 10 0, 22 0 Z"
+              fill="url(#blueSkirt)"/>
+        <!-- Lit left/top bevel plane -->
+        <path d="M 22 0 L 86 0 C 96 0, 102 6, 104 12 L 15 12 C 12 12, 11 14, 11 18 L 11 94 L 0 102 L 0 22 C 0 10, 10 0, 22 0 Z"
+              fill="url(#blueLeftBevel)" opacity="0.62"/>
+        <!-- Thick extruded lower 3D front chin wall -->
+        <path d="M 10 92 L 98 92 C 104 92, 108 96, 108 102 C 108 116, 97 126, 84 126 L 24 126 C 11 126, 0 116, 0 102 C 0 96, 4 92, 10 92 Z"
+              fill="url(#blueBottomWall)" opacity="0.82"/>
+        <!-- Subtle stipple grain across the extruded 3D flanks -->
+        <rect x="0" y="0" width="108" height="126" rx="22" fill="url(#risoDots)"/>
+        <!-- Molded diagonal bevel ridge lines at the 4 corners -->
+        <path d="M 13 11 L 19 16 M 95 11 L 89 16" stroke="#8fb0ff" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+        <path d="M 13 112 L 20 97 M 95 112 L 88 97" stroke="#06113d" stroke-width="1.8" stroke-linecap="round" opacity="0.24"/>
+        <!-- Crisp top rim highlight -->
+        <path d="M 22 1.5 L 86 1.5" stroke="#8fb0ff" stroke-width="2" stroke-linecap="round" opacity="0.62"/>
+        <!-- Sculpted slightly inset top keycap dish face (shifted upward for true 3/4 depth) -->
+        <rect x="11" y="7" width="86" height="86" rx="16" fill="url(#blueFace)"/>
+        <rect x="11" y="7" width="86" height="86" rx="16" fill="url(#blueDish)"/>
+        <!-- Crisp inner bevel catchlight -->
+        <rect x="12" y="8" width="84" height="84" rx="15" fill="none" stroke="#b3caff" stroke-width="1.4" stroke-opacity="0.48"/>
+        <!-- Bottom lip crease under top face -->
+        <path d="M 24 93.5 L 84 93.5" stroke="#091a63" stroke-width="1.8" stroke-linecap="round" opacity="0.42"/>
+      </g>
+
+      <!-- Clip path for the Nile water -->
+      <clipPath id="waterClip">
+        <rect x="0" y="694" width="1760" height="186"/>
+      </clipPath>
+    </defs>
+
+    <!-- =========================================================
+         BACKGROUND HORIZON GLOW & SUN
+         ========================================================= -->
+    <circle cx="880" cy="694" r="300" fill="url(#sunGlow)"/>
+    <!-- Crisp sun disc resting on the Nile horizon -->
+    <circle cx="880" cy="698" r="142" fill="url(#sunGrad)"/>
+    <!-- Retro screen-print horizontal sun slices near horizon -->
+    <rect x="730" y="660" width="300" height="3.5" fill="#faf1de" opacity="0.34"/>
+    <rect x="730" y="674" width="300" height="4.5" fill="#faf1de" opacity="0.44"/>
+    <rect x="730" y="686" width="300" height="4" fill="#faf1de" opacity="0.54"/>
+
+    <!-- =========================================================
+         BOTTOM HORIZON SILHOUETTE: DISTANT DUNES & PALM GROVES
+         ========================================================= -->
+    <!-- Warm ochre/terracotta distant Nile riverbank hills -->
+    <path d="M 0 695
+             L 0 648
+             Q 135 634, 275 653
+             Q 410 672, 540 666
+             Q 645 661, 725 695 Z"
+          fill="#f29b38"/>
+
+    <path d="M 0 695
+             L 0 665
+             Q 110 656, 225 669
+             Q 355 684, 480 676
+             Q 575 671, 650 695 Z"
+          fill="#ef6820"/>
+
+    <!-- Right riverbank dunes -->
+    <path d="M 1035 695
+             Q 1150 664, 1285 668
+             Q 1425 672, 1555 646
+             Q 1665 626, 1760 642
+             L 1760 695 Z"
+          fill="#f29b38"/>
+
+    <path d="M 1115 695
+             Q 1225 674, 1345 678
+             Q 1485 682, 1615 658
+             Q 1695 646, 1760 656
+             L 1760 695 Z"
+          fill="#ef6820"/>
+
+    <!-- Low minimalist riverside foliage edge in deep navy -->
+    <path d="M 0 695
+             L 0 676
+             C 32 669, 56 671, 78 679
+             C 104 670, 136 671, 162 680
+             C 194 672, 226 674, 254 683
+             C 288 678, 318 682, 344 688
+             C 374 684, 404 687, 434 695 Z"
+          fill="#0b1c48"/>
+
+    <path d="M 1348 695
+             C 1384 685, 1418 685, 1448 689
+             C 1478 678, 1514 676, 1546 684
+             C 1580 672, 1620 672, 1656 681
+             C 1690 670, 1728 669, 1760 675
+             L 1760 695 Z"
+          fill="#0b1c48"/>
+
+    <!-- =========================================================
+         CRAFTED FEATHERED PALM TREE SILHOUETTES (Deep Navy)
+         ========================================================= -->
+    <!-- Tall Left Date Palm (trunk base x=94, crown at 142, 540) -->
+    <g fill="#0b1c48">
+      <!-- Tapered graceful curved trunk -->
+      <path d="M 92 688 Q 106 614, 137 540 L 148 543 Q 120 616, 111 688 Z"/>
+      <!-- Upper-left feathered frond -->
+      <path d="M 142 542 C 118 518, 86 508, 54 516 C 72 520, 82 522, 92 525 L 74 530 C 90 529, 102 531, 112 535 L 96 540 C 114 539, 128 542, 140 547 Z"/>
+      <!-- Mid-left drooping frond -->
+      <path d="M 142 543 C 108 534, 70 544, 44 570 C 62 563, 75 559, 88 557 L 72 572 C 88 564, 102 559, 115 556 L 104 568 C 118 561, 130 555, 142 551 Z"/>
+      <!-- Lower-left graceful frond -->
+      <path d="M 142 546 C 114 558, 94 580, 84 608 C 98 594, 108 584, 118 577 L 111 594 C 122 581, 131 570, 144 554 Z"/>
+      <!-- Top crown frond arching up-left -->
+      <path d="M 142 541 C 136 510, 118 486, 94 474 C 108 490, 116 502, 122 514 L 110 506 C 122 518, 130 530, 139 544 Z"/>
+      <!-- Top-right arching frond -->
+      <path d="M 144 542 C 164 508, 194 494, 226 498 C 208 505, 195 511, 184 518 L 204 516 C 186 521, 172 528, 158 538 L 174 534 C 164 539, 154 543, 146 548 Z"/>
+      <!-- Mid-right wide frond -->
+      <path d="M 145 544 C 182 524, 222 526, 254 548 C 234 544, 218 544, 204 546 L 224 556 C 206 551, 190 549, 176 550 L 192 560 C 176 555, 160 552, 145 551 Z"/>
+      <!-- Lower-right drooping frond -->
+      <path d="M 144 547 C 178 552, 206 570, 224 598 C 206 586, 192 578, 180 573 L 194 590 C 178 578, 164 567, 144 554 Z"/>
+      <!-- Small cluster of dates under crown -->
+      <circle cx="136" cy="554" r="4.5"/>
+      <circle cx="147" cy="556" r="4"/>
+    </g>
+
+    <!-- Companion Shorter Left Palm (crown at 248, 606) -->
+    <g fill="#0b1c48">
+      <path d="M 206 690 Q 220 644, 244 604 L 252 608 Q 232 646, 221 690 Z"/>
+      <path d="M 248 606 C 224 588, 194 586, 168 598 C 186 597, 202 598, 216 601 L 198 608 C 216 606, 232 608, 246 612 Z"/>
+      <path d="M 248 608 C 218 606, 192 618, 174 638 C 194 630, 210 624, 226 620 L 214 632 C 226 624, 238 618, 248 614 Z"/>
+      <path d="M 248 605 C 248 578, 236 560, 218 550 C 230 564, 238 580, 245 606 Z"/>
+      <path d="M 250 606 C 270 580, 298 574, 322 582 C 304 586, 288 591, 276 598 L 294 598 C 278 601, 264 606, 252 611 Z"/>
+      <path d="M 250 608 C 280 598, 308 604, 330 622 C 310 618, 294 616, 280 617 L 296 628 C 280 622, 266 617, 250 614 Z"/>
+      <path d="M 249 610 C 274 618, 294 632, 306 652 C 290 640, 274 628, 249 616 Z"/>
+    </g>
+
+    <!-- Tall Far-Right Date Palm (trunk base x=1672, crown at 1622, 544) -->
+    <g fill="#0b1c48">
+      <path d="M 1674 688 Q 1658 616, 1627 544 L 1616 547 Q 1644 618, 1655 688 Z"/>
+      <!-- Upper-left frond reaching toward river -->
+      <path d="M 1620 545 C 1586 520, 1546 520, 1514 542 C 1534 538, 1550 538, 1564 541 L 1544 550 C 1564 545, 1580 544, 1594 546 L 1578 555 C 1594 550, 1608 548, 1620 551 Z"/>
+      <!-- Lower-left drooping frond -->
+      <path d="M 1620 548 C 1584 552, 1556 570, 1538 598 C 1556 586, 1570 578, 1582 573 L 1568 590 C 1584 578, 1598 567, 1620 554 Z"/>
+      <!-- Top-left arching frond -->
+      <path d="M 1620 544 C 1600 510, 1570 496, 1538 500 C 1556 507, 1569 513, 1580 520 L 1560 518 C 1578 523, 1592 530, 1606 540 L 1590 536 C 1600 541, 1610 545, 1618 550 Z"/>
+      <!-- Top crown frond arching up-right -->
+      <path d="M 1622 543 C 1628 512, 1646 488, 1670 476 C 1656 492, 1648 504, 1642 516 L 1654 508 C 1642 520, 1634 532, 1625 546 Z"/>
+      <!-- Upper-right frond -->
+      <path d="M 1622 544 C 1648 520, 1682 510, 1714 518 C 1696 522, 1684 524, 1674 527 L 1692 532 C 1676 531, 1664 533, 1654 537 L 1670 542 C 1652 541, 1638 544, 1624 549 Z"/>
+      <!-- Mid-right drooping frond -->
+      <path d="M 1622 546 C 1656 538, 1694 548, 1720 574 C 1702 567, 1689 563, 1676 561 L 1692 576 C 1676 568, 1662 563, 1649 560 L 1660 572 C 1646 565, 1634 559, 1622 554 Z"/>
+      <circle cx="1626" cy="557" r="4.5"/>
+      <circle cx="1615" cy="559" r="4"/>
+    </g>
+
+    <!-- Companion Smaller Right Palm (crown at 1510, 614) -->
+    <g fill="#0b1c48">
+      <path d="M 1548 690 Q 1536 648, 1514 612 L 1506 616 Q 1524 650, 1534 690 Z"/>
+      <path d="M 1510 614 C 1482 598, 1454 600, 1432 616 C 1450 614, 1466 614, 1480 616 L 1464 624 C 1480 620, 1494 619, 1508 620 Z"/>
+      <path d="M 1510 616 C 1482 618, 1458 630, 1444 650 C 1462 640, 1478 632, 1494 626 L 1484 638 C 1494 630, 1502 624, 1510 621 Z"/>
+      <path d="M 1510 613 C 1504 586, 1488 572, 1466 566 C 1482 578, 1496 592, 1508 614 Z"/>
+      <path d="M 1512 614 C 1532 588, 1558 584, 1580 594 C 1562 596, 1546 600, 1534 606 L 1550 608 C 1534 610, 1522 614, 1512 618 Z"/>
+      <path d="M 1512 616 C 1542 608, 1568 614, 1586 632 C 1568 626, 1552 624, 1538 624 L 1550 634 C 1536 628, 1524 623, 1512 620 Z"/>
+    </g>
+
+    <!-- =========================================================
+         NILE RIVER & GRAPHIC WAVES / SUN REFLECTIONS
+         ========================================================= -->
+    <g clip-path="url(#waterClip)">
+      <!-- Main river plane -->
+      <rect x="0" y="694" width="1760" height="186" fill="url(#nileGrad)"/>
+
+      <!-- Top horizon crisp water line highlight -->
+      <rect x="0" y="694" width="1760" height="3.5" fill="#7ca2ff" opacity="0.45"/>
+
+      <!-- Flowing mid-century graphic wave ribbons across the Nile -->
+      <path d="M -20 732 Q 110 718, 240 732 T 500 732 T 760 732 T 1020 732 T 1280 732 T 1540 732 T 1800 732 L 1800 748 Q 1670 734, 1540 748 T 1280 748 T 1020 748 T 760 748 T 500 748 T 240 748 T -20 748 Z"
+            fill="#1432a8" opacity="0.55"/>
+
+      <path d="M -40 778 Q 100 762, 240 778 T 520 778 T 800 778 T 1080 778 T 1360 778 T 1640 778 T 1860 778 L 1860 798 Q 1720 782, 1580 798 T 1300 798 T 1020 798 T 740 798 T 460 798 T 180 798 T -40 798 Z"
+            fill="#0e2585" opacity="0.62"/>
+
+      <path d="M -30 830 Q 120 812, 270 830 T 570 830 T 870 830 T 1170 830 T 1470 830 T 1800 830 L 1800 880 L -30 880 Z"
+            fill="#0b1c48" opacity="0.52"/>
+
+      <!-- Crisp bright cobalt ripple highlights left & right -->
+      <g fill="#5b84ff" opacity="0.40">
+        <rect x="74" y="714" width="118" height="4.5" rx="2.25"/>
+        <rect x="248" y="726" width="152" height="5" rx="2.5"/>
+        <rect x="136" y="756" width="186" height="5.5" rx="2.75"/>
+        <rect x="382" y="768" width="144" height="5" rx="2.5"/>
+        <rect x="64" y="806" width="212" height="6" rx="3"/>
+        <rect x="336" y="822" width="168" height="5.5" rx="2.75"/>
+        <rect x="196" y="852" width="234" height="6" rx="3"/>
+
+        <rect x="1220" y="718" width="136" height="4.5" rx="2.25"/>
+        <rect x="1428" y="728" width="174" height="5" rx="2.5"/>
+        <rect x="1156" y="758" width="164" height="5.5" rx="2.75"/>
+        <rect x="1392" y="772" width="210" height="5.5" rx="2.75"/>
+        <rect x="1254" y="810" width="196" height="6" rx="3"/>
+        <rect x="1504" y="828" width="178" height="5.5" rx="2.75"/>
+        <rect x="1340" y="854" width="224" height="6" rx="3"/>
+      </g>
+
+      <!-- Golden & Tangerine Sunlit Shimmer Pathway under the Sun (cx=880) -->
+      <g>
+        <rect x="734" y="704" width="292" height="7" rx="3.5" fill="#f7c634" opacity="0.95"/>
+        <rect x="758" y="717" width="244" height="7.5" rx="3.75" fill="#f7be2b" opacity="0.92"/>
+        <rect x="716" y="729" width="114" height="6" rx="3" fill="#ef6820" opacity="0.72"/>
+        <rect x="930" y="729" width="118" height="6" rx="3" fill="#ef6820" opacity="0.72"/>
+
+        <rect x="782" y="736" width="196" height="8" rx="4" fill="#fbd246" opacity="0.92"/>
+        <rect x="752" y="751" width="256" height="7" rx="3.5" fill="#f2992c" opacity="0.82"/>
+        <rect x="800" y="765" width="160" height="8.5" rx="4.25" fill="#fbd246" opacity="0.90"/>
+
+        <rect x="768" y="782" width="102" height="7" rx="3.5" fill="#ef6820" opacity="0.78"/>
+        <rect x="886" y="782" width="112" height="7" rx="3.5" fill="#f7c634" opacity="0.88"/>
+
+        <rect x="812" y="800" width="136" height="8.5" rx="4.25" fill="#fbd246" opacity="0.88"/>
+        <rect x="782" y="818" width="196" height="7" rx="3.5" fill="#ef6820" opacity="0.74"/>
+        <rect x="830" y="836" width="100" height="8" rx="4" fill="#f7c634" opacity="0.86"/>
+        <rect x="804" y="855" width="152" height="7" rx="3.5" fill="#f2992c" opacity="0.72"/>
+      </g>
+
+      <!-- Soft sail reflection under main Felucca -->
+      <g opacity="0.58">
+        <rect x="498" y="707" width="104" height="5" rx="2.5" fill="#fdf5e3"/>
+        <rect x="510" y="718" width="84" height="5" rx="2.5" fill="#f7c634"/>
+        <rect x="520" y="729" width="66" height="4.5" rx="2.25" fill="#fdf5e3" opacity="0.75"/>
+        <rect x="528" y="740" width="46" height="4" rx="2" fill="#ef6820" opacity="0.70"/>
+      </g>
+
+      <!-- Subtle reflection under distant right Felucca -->
+      <g opacity="0.50">
+        <rect x="1216" y="705" width="60" height="4" rx="2" fill="#fdf5e3"/>
+        <rect x="1224" y="714" width="44" height="3.5" rx="1.75" fill="#f7c634"/>
+      </g>
+    </g>
+
+    <!-- =========================================================
+         FELUCCA SAILBOATS (Clean Original Mid-Century Silhouettes)
+         ========================================================= -->
+    <!-- Primary Felucca gliding left-center -->
+    <g transform="translate(476, 560)">
+      <path d="M 38 124 Q 62 66, 30 6" fill="none" stroke="#0b1c48" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 31 8 C 80 42, 118 82, 134 118 Q 84 114, 42 122 C 54 88, 52 46, 31 8 Z"
+            fill="#fdf5e3" stroke="#0b1c48" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 88 58 C 110 80, 125 99, 134 118 Q 112 116, 94 117 C 102 96, 98 76, 88 58 Z"
+            fill="#f7c634" opacity="0.45"/>
+      <path d="M 33 24 Q 20 74, 18 118 Q 31 116, 42 119 Q 44 74, 33 24 Z"
+            fill="#f5dfb6" stroke="#0b1c48" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="66" y1="54" x2="66" y2="128" stroke="#0b1c48" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 6 124 Q 72 132, 148 122 Q 134 140, 114 141 L 34 141 Q 16 140, 6 124 Z"
+            fill="#0b1c48"/>
+      <path d="M 15 129 Q 74 136, 139 128" fill="none" stroke="#ef6820" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Distant companion Felucca on the right -->
+    <g transform="translate(1206, 616) scale(0.62)">
+      <path d="M 102 124 Q 78 66, 110 8" fill="none" stroke="#0b1c48" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 109 10 C 60 44, 24 82, 8 118 Q 58 114, 98 122 C 86 88, 88 46, 109 10 Z"
+            fill="#fdf5e3" stroke="#0b1c48" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 52 60 C 30 82, 16 100, 8 118 Q 28 116, 46 117 C 38 96, 42 76, 52 60 Z"
+            fill="#ef6820" opacity="0.32"/>
+      <line x1="74" y1="56" x2="74" y2="128" stroke="#0b1c48" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 0 123 Q 68 132, 138 124 Q 124 140, 104 141 L 28 141 Q 10 140, 0 123 Z"
+            fill="#0b1c48"/>
+      <path d="M 10 129 Q 68 135, 128 129" fill="none" stroke="#f7c634" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- =========================================================
+         RIGHT HERO: FOUR CHUNKY 3D MAC KEYCAPS (⌃ ⌥ ⌘ A)
+         Positioned cleanly at x = 768, 890, 1012, 1134 (ends 1242), y = 264
+         ========================================================= -->
+
+    <!-- KEYCAP 1: CONTROL (⌃) -->
+    <g transform="translate(768, 264)" filter="url(#keyShadowSm)">
+      <use href="#blueKeycap"/>
+      <!-- Crisp custom geometric ⌃ caret symbol -->
+      <path d="M 36 59 L 54 37 L 72 59"
+            fill="none" stroke="#fdf5e3" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- KEYCAP 2: OPTION (⌥) -->
+    <g transform="translate(890, 264)" filter="url(#keyShadowSm)">
+      <use href="#blueKeycap"/>
+      <!-- Crisp custom geometric ⌥ Option symbol -->
+      <path d="M 31 38 L 47 38 L 62 63 L 77 63 M 58 38 L 77 38"
+            fill="none" stroke="#fdf5e3" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- KEYCAP 3: COMMAND (⌘) -->
+    <g transform="translate(1012, 264)" filter="url(#keyShadowSm)">
+      <use href="#blueKeycap"/>
+      <!-- Mathematically exact geometric ⌘ Command loop -->
+      <path d="M 46 42 L 62 42 L 62 58 L 46 58 Z
+               M 46 42 L 38.5 42 A 6.2 6.2 0 1 1 46 35.8 Z
+               M 62 42 L 62 35.8 A 6.2 6.2 0 1 1 69.5 42 Z
+               M 62 58 L 69.5 58 A 6.2 6.2 0 1 1 62 64.2 Z
+               M 46 58 L 46 64.2 A 6.2 6.2 0 1 1 38.5 58 Z"
+            fill="none" stroke="#fdf5e3" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- KEYCAP 4: LETTER A -->
+    <g transform="translate(1134, 264)" filter="url(#keyShadowSm)">
+      <use href="#blueKeycap"/>
+      <!-- Crisp geometric A matched in visual weight to ⌃ ⌥ ⌘ -->
+      <path d="M 38 66 L 54 33 L 70 66 M 43 56 L 65 56"
+            fill="none" stroke="#fdf5e3" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- =========================================================
+         CURVED NAVY ARROW (Blue Mac Shortcut Row -> Orange ع)
+         ========================================================= -->
+    <g>
+      <!-- Graceful arching screen-print ink curve -->
+      <path d="M 1262 292
+               C 1294 222, 1354 212, 1392 246"
+            fill="none"
+            stroke="#0b1c48"
+            stroke-width="11.5"
+            stroke-linecap="round"/>
+      <!-- Expressive curved arrowhead -->
+      <path d="M 1358 256
+               L 1403 255
+               L 1386 214
+               Q 1382 238, 1358 256 Z"
+            fill="#0b1c48"/>
+    </g>
+
+    <!-- =========================================================
+         BIG CHUNKY 3D ORANGE KEYCAP (252 x 266, tilted 6deg)
+         ========================================================= -->
+    <g transform="translate(1412, 194) rotate(6 126 133)" filter="url(#keyShadowLg)">
+      <!-- Outer 3D molded skirt -->
+      <rect x="0" y="0" width="252" height="266" rx="44" fill="url(#orangeSkirt)"/>
+      <!-- Lit left/top bevel plane -->
+      <path d="M 44 0 L 208 0 C 224 0, 236 10, 240 20 L 32 20 C 26 20, 22 24, 22 32 L 22 198 L 0 214 L 0 44 C 0 20, 20 0, 44 0 Z"
+            fill="url(#orangeLeftBevel)" opacity="0.58"/>
+      <!-- Thick extruded deep lower chin wall -->
+      <path d="M 20 198 L 232 198 C 243 198, 252 207, 252 218 C 252 245, 231 266, 204 266 L 48 266 C 21 266, 0 245, 0 218 C 0 207, 9 198, 20 198 Z"
+            fill="url(#orangeBottomWall)" opacity="0.78"/>
+      <!-- Risograph stipple texture across the 3D keycap flanks -->
+      <rect x="0" y="0" width="252" height="266" rx="44" fill="url(#risoDots)"/>
+      <!-- Subtle molded corner bevel accents -->
+      <path d="M 26 24 L 40 33 M 226 24 L 212 33" stroke="#ffc694" stroke-width="2.2" stroke-linecap="round" opacity="0.42"/>
+      <path d="M 28 238 L 42 208 M 224 238 L 210 208" stroke="#661902" stroke-width="2.6" stroke-linecap="round" opacity="0.22"/>
+      <!-- Crisp top edge light catch -->
+      <path d="M 44 2.5 L 208 2.5" stroke="#ffc999" stroke-width="3" stroke-linecap="round" opacity="0.68"/>
+      <!-- Sculpted slightly inset top keycap dish face -->
+      <rect x="22" y="14" width="208" height="190" rx="32" fill="url(#orangeFace)"/>
+      <rect x="22" y="14" width="208" height="190" rx="32" fill="url(#orangeDish)"/>
+      <!-- Inner top-face rim catchlight -->
+      <rect x="23.5" y="15.5" width="205" height="187" rx="30.5" fill="none" stroke="#ffd8b3" stroke-width="2.2" stroke-opacity="0.52"/>
+      <!-- Bottom lip crease under top face -->
+      <path d="M 50 204.5 L 202 204.5" stroke="#7d2203" stroke-width="2.8" stroke-linecap="round" opacity="0.40"/>
+    </g>
+  </svg>
+
+  <!-- Left Typography Lockup (Crisp macOS system fonts + HarfBuzz Arabic shaping) -->
+  <div class="title-lockup">
+    <div class="eyebrow"><span class="word-for">for</span> macOS</div>
+    <div class="main-title">Arabizi</div>
+    <div class="arabic-subtitle-wrap">
+      <span class="arabic-subtitle" lang="ar" dir="rtl">اكتب فرانكو… يطلع عربي</span>
+      <span class="subtitle-accent"></span>
+    </div>
+  </div>
+
+  <!-- Crisp Arabic "ع" centered on the big orange 3D keycap face -->
+  <div class="ain-overlay">
+    <span class="ain-glyph" lang="ar" dir="rtl">ع</span>
+  </div>
+
+  <!-- Seamless Tiled SVG feTurbulence Paper / Screen-Print Grain Overlay -->
+  <svg class="grain-layer" viewBox="0 0 1760 880" width="1760" height="880" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="paperGrainTile" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="1" seed="17" stitchTiles="stitch" result="noise"/>
+        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+        <feComponentTransfer in="grayNoise">
+          <feFuncR type="linear" slope="0.34" intercept="0.72"/>
+          <feFuncG type="linear" slope="0.34" intercept="0.69"/>
+          <feFuncB type="linear" slope="0.34" intercept="0.63"/>
+        </feComponentTransfer>
+      </filter>
+      <pattern id="grainPattern" width="192" height="192" patternUnits="userSpaceOnUse">
+        <rect width="192" height="192" filter="url(#paperGrainTile)"/>
+      </pattern>
+    </defs>
+    <rect width="1760" height="880" fill="url(#grainPattern)"/>
+  </svg>
+
+</div>
+</body>
+</html>
