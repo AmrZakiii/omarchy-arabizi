@@ -1,0 +1,53 @@
+[Metadata]
+Name=Arabizi @name@
+Description=Compact Egyptian Arabic suggestions
+Version=1
+Author=Omarchy Arabizi contributors
+ScaleWithDPI=True
+
+[InputPanel]
+NormalColor=@foreground@
+HighlightCandidateColor=@background@
+HighlightColor=@background@
+HighlightBackgroundColor=@accent@
+PageButtonAlignment=Last Candidate
+
+[InputPanel/TextMargin]
+Left=12
+Right=12
+Top=6
+Bottom=6
+
+[InputPanel/ContentMargin]
+Left=8
+Right=8
+Top=6
+Bottom=10
+
+[InputPanel/ShadowMargin]
+Left=5
+Right=5
+Top=3
+Bottom=7
+
+[InputPanel/Background]
+Image=arabizi-panel.svg
+Color=@background@
+BorderColor=@selection@
+BorderWidth=1
+
+[InputPanel/Background/Margin]
+Left=20
+Right=20
+Top=18
+Bottom=22
+
+[InputPanel/Highlight]
+Image=arabizi-choice.svg
+Color=@accent@
+
+[InputPanel/Highlight/Margin]
+Left=10
+Right=10
+Top=5
+Bottom=5

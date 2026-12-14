@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="36" viewBox="0 0 32 36" class="@mode@">
+  <style>
+    .tone { fill: #fff; opacity: .11; }
+    .light .tone { fill: #000; opacity: .20; }
+  </style>
+  <rect width="32" height="36" rx="8.5" fill="@accent@"/>
+  <rect width="32" height="36" rx="8.5" class="tone"/>
+</svg>

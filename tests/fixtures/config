@@ -1,0 +1,14 @@
+[Hotkey]
+# Do not time out while a modifier-only shortcut is held.
+ModifierOnlyKeyTimeout=-1
+
+# Toggle English/Arabic with Alt+Shift, regardless of key order or side.
+[Hotkey/TriggerKeys]
+0=Alt+Shift_L
+1=Alt+Shift_R
+2=Shift+Alt_L
+3=Shift+Alt_R
+
+[Behavior]
+# Keep the selected language consistent across applications.
+ShareInputState=All

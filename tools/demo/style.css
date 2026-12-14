@@ -1,0 +1,32 @@
+window {
+    background: #fff4de;
+    color: #102551;
+    font-family: "Adwaita Sans", sans-serif;
+}
+.brand { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+.title { font-size: 58px; font-weight: 800; letter-spacing: -1.1px; }
+entry, entry:focus-within {
+    background: #ffffff;
+    color: #102551;
+    caret-color: #154cda;
+    font-family: "Adwaita Sans", "Noto Sans Arabic UI", sans-serif;
+    font-weight: 550;
+    font-size: 40px;
+    padding: 0 25px;
+    border: 3px solid #154cda;
+    border-radius: 20px;
+    outline: none;
+    box-shadow: 0 6px 0 #cdd4e5;
+}
+entry placeholder { color: #8893a9; font-weight: 450; }
+.rule { background: #e6d9bc; }
+.key {
+    font: 800 25px "Adwaita Sans", sans-serif;
+    color: white;
+    border-radius: 12px;
+    background: #144ad6;
+    box-shadow: 0 5px 0 #081f62;
+}
+.key.action { color: #0b214c; background: #ff912e; box-shadow: 0 5px 0 #c65a17; }
+.hint { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
+.tag { color: #536381; font: 800 15px "Adwaita Sans", sans-serif; letter-spacing: 1.4px; }

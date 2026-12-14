@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Arabizi · Egyptian Arabic keyboard</title>
+<style>
+:root {
+  color-scheme:light;
+  --page:#f5f7fb; --surface:#fff; --subtle:#f8f9fd; --shot:#eff1f5;
+  --ink:#1d263e; --text:#404c65; --muted:#606d86; --line:#e0e6f0;
+  --edge:#cbd5e5; --accent:#1956ce; --link:#1851c4; --tint:#eaf1ff;
+  --focus:#3877f4; --on:#fff; --ok:#087553; --okbg:#e3f7ee; --shadow:0 6px 18px -9px #273c6022,0 2px 4px #273c6005;
+  --sans:"Adwaita Sans","Segoe UI","Noto Sans",sans-serif;
+  --arabic:"Noto Sans Arabic UI","Noto Sans Arabic",sans-serif;
+  --mono:"JetBrains Mono","JetBrainsMono Nerd Font","DejaVu Sans Mono",monospace;
+}
+:root[data-scheme="dark"] {
+  color-scheme:dark;
+  --page:#171823; --surface:#242633; --subtle:#20212e; --shot:#1e1e2e;
+  --ink:#edf1ff; --text:#ccd4ea; --muted:#a7b0ca; --line:#373c50;
+  --edge:#4a5068; --accent:#96bcfb; --link:#a2c6ff; --tint:#303f5f;
+  --focus:#8db8ff; --on:#15223c; --ok:#84e2bb; --okbg:#213f3d; --shadow:0 6px 18px -9px #080a1240,0 2px 4px #080a120c;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,ol,dl,dd,figure { margin:0 }
+html { scroll-padding-top:24px }
+body { font:16px/1.5 var(--sans); color:var(--text); background:var(--page); -webkit-font-smoothing:antialiased }
+button,input { font:inherit; color:inherit }
+button { display:inline-flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; padding:0; border:0; background:none }
+button,a,input { -webkit-tap-highlight-color:transparent }
+a { color:inherit; text-decoration:none }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+button:hover,a:hover,summary:hover { color:var(--link) }
+svg { width:19px; height:19px; display:block; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none }
+svg.symbols { position:absolute; width:0; height:0; overflow:hidden }
+img { display:block; height:auto; width:100% }
+h1,h2,h3,strong { color:var(--ink) }
+h1 { font-size:clamp(32px,3.45vw,42px); font-weight:760; line-height:1.16; letter-spacing:-.045em }
+h2 { font-size:26px; font-weight:715; letter-spacing:-.035em; line-height:1.2 }
+code { font:500 .95em var(--mono); color:var(--ink); overflow-wrap:anywhere }
+kbd { display:inline-block; padding:3px 7px; border-radius:6px; background:var(--surface); color:var(--text);
+  font:600 13px/1.28 var(--sans); white-space:nowrap; box-shadow:0 1px 0 var(--edge); border:1px solid var(--edge) }
+bdi[lang="ar"] { font-family:var(--arabic); font-weight:500; line-height:1.45; color:var(--ink) }
+[hidden] { display:none !important }
+.wrap { width:min(1080px,calc(100% - 80px)); margin:auto }
+header { border-bottom:1px solid var(--line); background:var(--surface) }
+.bar,.identity,nav,.switch,.hgroup,.row,.stage-head,.pager,.matchup,.help,.lesson,.tips,.pair,footer { display:flex; align-items:center }
+.bar { min-height:74px; justify-content:space-between; gap:22px }
+.identity { gap:11px; letter-spacing:-.045em; font-size:23px; font-weight:760; color:var(--ink) }
+.mark { font:700 25px/1 var(--arabic); width:39px; height:39px; display:grid; place-items:center;
+  color:var(--on); background:var(--accent); border-radius:12px; padding-bottom:2px }
+.dialect { margin-left:5px; padding-left:16px; border-left:1px solid var(--line);
+  color:var(--muted); font-size:15px; line-height:24px; letter-spacing:0; font-weight:500 }
+nav { gap:26px; font-size:15px; font-weight:550 }
+.switch { gap:3px; border:1px solid var(--line); background:var(--page); border-radius:12px; padding:4px }
+.switch button { font-size:14px; line-height:1; white-space:nowrap; color:var(--muted); padding:10px 14px; font-weight:600; border-radius:8px }
+.switch button:hover { background:var(--tint); color:var(--link) }
+.switch button[aria-pressed="true"] { color:var(--link); background:var(--surface); box-shadow:0 1px 4px #16264d20 }
+.theme button { padding:6px 10px }
+.theme svg { width:17px; height:17px }
+.hgroup { justify-content:space-between; margin:42px 0 25px; gap:18px }
+.hgroup p { margin-top:9px; color:var(--muted); font-size:17px; text-wrap:pretty }
+.help { flex:none; gap:6px; font-size:14px; color:var(--muted); font-weight:500 }
+.help span { margin-right:6px }
+.help svg { margin-right:1px }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:23px; box-shadow:var(--shadow); overflow:hidden }
+.practice { display:grid; grid-template-columns:minmax(0,1fr) 385px }
+.stage { display:flex; flex-direction:column; padding:30px 36px 0; min-width:0 }
+.stage-head { justify-content:space-between }
+.counter { display:flex; align-items:center; gap:11px; font-size:15px; font-weight:650; color:var(--text) }
+.counter svg { color:var(--accent); height:20px; width:20px }
+#count { font-size:14px; font-weight:500; color:var(--muted); font-variant-numeric:tabular-nums; padding-left:12px; border-left:1px solid var(--line) }
+.pager { gap:8px }
+.pager button { width:35px; height:35px; border:1px solid var(--line); border-radius:10px; color:var(--text) }
+.pager button:hover { background:var(--tint); color:var(--link); border-color:transparent }
+.target { display:grid; place-content:center; text-align:center; gap:7px; margin-block:24px 31px; flex:1 }
+.matchup { justify-content:center; gap:26px; line-height:1.26; flex-wrap:wrap; min-width:0 }
+#latin { font:570 clamp(29px,3.7vw,44px)/1.35 var(--mono); letter-spacing:-.055em }
+#arabic { color:var(--link); font-size:52px; font-weight:650; line-height:1.39; overflow-wrap:anywhere }
+.matchup svg { width:57px; height:28px; color:var(--focus); stroke-width:2.25 }
+#meaning { color:var(--muted); font-size:17px }
+#latin span { color:var(--link) }
+#sounds { display:flex; align-items:center; gap:9px; font-size:14px }
+#sounds bdi { font-size:19px; color:var(--link); font-weight:600 }
+#sounds kbd { padding:2px 6px; font:600 13px var(--mono) }
+#sounds span { display:inline-flex; gap:6px; align-items:center; color:var(--muted) }
+#sounds span+span { margin-left:7px }
+.entry:has(input:not(:placeholder-shown)) + .status #sounds { display:none }
+input:focus:placeholder-shown::placeholder { opacity:.68 }
+.target.long .matchup { flex-direction:column; gap:4px }
+.target.long #latin { font-size:27px }
+.target.long #arabic { font-size:33px }
+.target.long .matchup svg { display:none }
+.target.long { margin:14px 0 22px; gap:2px }
+.target.long #meaning { font-size:15px }
+.entry { position:relative }
+input { display:block; width:100%; padding:10px 48px; min-height:68px; background:var(--subtle); border:1.5px solid var(--edge); border-radius:15px;
+  outline:0; font:500 23px/1.55 var(--sans),var(--arabic); text-align:start; color:var(--ink); caret-color:var(--accent) }
+input:dir(ltr) { padding-left:22px }
+input:dir(rtl) { padding-right:22px }
+input:dir(rtl) + #clear { left:14px; right:auto }
+input::placeholder { color:var(--muted); font:400 17px var(--sans); opacity:1 }
+input:hover { border-color:var(--focus) }
+input:focus { background:var(--surface); border-color:var(--focus); box-shadow:0 0 0 1px var(--focus),0 0 0 5px color-mix(in srgb,var(--focus) 12%,transparent) }
+#clear { position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--muted);
+  border-radius:50%; height:29px; width:29px; background:var(--page) }
+#clear:hover { color:var(--link); background:var(--tint) }
+#clear svg { width:16px }
+.entry:has(input:placeholder-shown) #clear { visibility:hidden }
+.status { display:flex; justify-content:center; align-items:center; min-height:74px; gap:16px; font-size:15px; color:var(--muted) }
+#feedback { text-align:center }
+#feedback:empty { display:none }
+.stage.matched input { border-color:var(--ok); color:var(--ok); background:var(--okbg); box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 10%,transparent) }
+.stage.matched #feedback { color:var(--ok); font-weight:600 }
+#continue { color:var(--link); font-weight:650 }
+#continue svg { width:16px }
+.tips { border-top:1px solid var(--line); justify-content:space-around; padding:19px 0 21px; gap:12px; flex-wrap:wrap }
+.tips span { color:var(--muted); font-size:14px; display:inline-flex; align-items:center; gap:7px; white-space:nowrap }
+.chooser { background:var(--subtle); border-left:1px solid var(--line); padding:21px 20px; min-width:0 }
+.chooser .switch { margin:0 4px 15px }
+.chooser .switch button { flex:1; padding:10px 6px }
+.list { display:grid; gap:2px }
+.lesson { border-radius:10px; width:100%; padding:6px 14px; justify-content:space-between; text-align:left;
+  height:39px; border:1px solid transparent; gap:7px }
+.lesson code { font-size:15px; color:var(--text); letter-spacing:-.025em }
+.lesson bdi { font-size:18px; font-weight:500; text-align:right }
+.lesson:where(:hover,:focus-visible) { background:var(--surface) }
+.lesson[aria-pressed="true"] { background:var(--tint); border-color:color-mix(in srgb,var(--focus) 26%,transparent) }
+.lesson[aria-pressed="true"] :is(bdi,code) { color:var(--link); font-weight:650 }
+.list.long .lesson { height:auto; min-height:39px; flex-wrap:wrap }
+.list.long code { font-size:14px }
+.list.long bdi { margin-left:auto; font-size:17px }
+</style>
+<style>
+section.guide { margin-top:48px }
+.guide>h2 { margin:0 0 19px }
+.explain,.teacher { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+.explain>div { padding:28px 32px }
+.explain .switch { display:inline-flex }
+.shot { background:var(--shot); border-radius:15px; margin:18px 0 14px; overflow:hidden }
+.shot img { max-width:506px; margin:auto }
+figcaption,.note,footer { color:var(--muted); font-size:15px }
+figcaption { min-height:45px; text-wrap:pretty }
+.shortcuts { padding:22px 31px; border-left:1px solid var(--line) }
+.shortcuts>div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0 }
+.shortcuts>div+div { border-top:1px solid var(--line) }
+.shortcuts dd { flex:none; display:flex; gap:4px }
+.note { margin-top:15px }
+.teacher { margin-top:48px; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:center }
+.teacher article { padding:34px }
+.teacher article>p { margin-top:14px }
+ol { list-style:none; padding:0; counter-reset:item; margin:22px 0 }
+li { padding-left:39px; position:relative; counter-increment:item; margin-top:16px; text-wrap:pretty }
+li::before { content:counter(item); position:absolute; top:0; left:0; display:grid; place-items:center;
+  width:26px; height:26px; color:var(--link); background:var(--tint); border-radius:50%; font-size:14px; font-weight:700 }
+.teacher figure { background:var(--shot); height:100%; display:grid; align-items:center; border-left:1px solid var(--line) }
+.teacher img { max-width:630px; justify-self:center }
+.teacher article bdi { font-size:18px }
+.teacher .note { border-top:1px solid var(--line); padding-top:16px }
+footer { align-items:start; justify-content:space-between; gap:18px; padding:28px 0 45px; font-size:14px }
+footer span { display:flex; gap:7px; align-items:flex-start }
+footer svg { margin-top:2px; width:17px; height:17px }
+footer a { flex:none; font-weight:600 }
+
+
+
+
+
+
+
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+  button,a { transition:color 130ms,background 130ms,border-color 130ms }
+  input { transition:background 130ms,border-color 130ms,box-shadow 130ms }
+}
+@media (max-width:1090px) {
+  .wrap { width:calc(100% - 48px) }
+  .practice { grid-template-columns:minmax(0,1fr) 345px }
+  .stage { padding:25px 24px 0 }
+  .chooser { padding:19px 14px }
+  .matchup { gap:14px }
+  .matchup svg { width:41px }
+  #arabic { font-size:45px }
+  .explain>div,.shortcuts,.teacher article { padding:23px }
+  .tips { justify-content:center }
+  .tips span { font-size:13px }
+}
+@media (max-width:880px) {
+  .wrap { width:min(100% - 40px,680px) }
+  .dialect { display:none }
+  .bar { min-height:67px }
+  .hgroup { flex-direction:column; align-items:start; gap:12px; margin:29px 0 20px }
+  .hgroup p { font-size:16px }
+  .practice,.explain,.teacher { grid-template-columns:minmax(0,1fr) }
+  .target { margin:30px 0; flex:none }
+  #latin { font-size:34px }
+  .stage { padding:22px 26px 0 }
+  .tips { justify-content:space-around }
+  .chooser { border-left:0; border-top:1px solid var(--line); padding:20px 24px 22px }
+  .chooser .switch { width:100%; max-width:400px; margin:0 auto 15px }
+  .list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  .lesson,.list.long .lesson { flex-direction:column; justify-content:center; padding:6px; height:auto; min-height:62px; gap:1px;
+    border-color:var(--line); background:var(--surface); text-align:center }
+  .lesson bdi,.list.long bdi { text-align:center; margin:0 }
+  .lesson:hover { background:var(--tint) }
+  .shortcuts { border-left:0; border-top:1px solid var(--line); padding-block:13px }
+  .teacher figure { border-left:0; border-top:1px solid var(--line) }
+  section.guide,.teacher { margin-top:32px }
+  .shot { max-width:506px; margin-inline:auto }
+  figcaption { min-height:0 }
+}
+@media (max-width:610px) {
+  .wrap { width:calc(100% - 28px) }
+  .bar { min-height:60px; gap:8px }
+  .mark { width:33px; height:33px; font-size:21px; border-radius:10px }
+  .identity { font-size:20px; gap:8px }
+  nav { font-size:14px; gap:14px }
+  nav a[href="#teacher"] { display:none }
+  .theme button { padding:6px 8px }
+  .hgroup { margin:22px 3px 16px }
+  .hgroup p { margin:7px 0 0; font-size:15px }
+  .panel { border-radius:18px }
+  .stage { padding:16px 15px 0 }
+  .counter { gap:7px; font-size:14px }
+  #count { padding-left:8px; font-size:13px }
+  .pager { gap:5px }
+  .pager button { width:32px; height:32px }
+  .target { margin:27px 0 23px; gap:4px }
+  #latin { font-size:clamp(23px,6.7vw,33px) }
+  #arabic { font-size:clamp(32px,8.75vw,40px) }
+  #meaning { font-size:15px }
+  .matchup { gap:10px }
+  .matchup svg { width:31px }
+  .target.long #latin { font-size:22px }
+  .target.long #arabic { font-size:28px }
+  input { min-height:60px; padding:8px 35px; font-size:21px }
+  /* Keep the caret near an edge so the compositor has room to open
+     the horizontal choice row on narrow portrait displays. */
+  .entry input { text-align:right; padding:8px 15px 8px 44px }
+  .entry #clear, .entry input:dir(rtl) + #clear { left:8px; right:auto }
+  .status { min-height:62px; font-size:14px; gap:9px }
+  #continue { flex:none }
+  .tips { padding:15px 0; gap:7px }
+  .tips span:nth-child(3) { display:none }
+  .chooser { padding:15px 13px }
+  .chooser .switch { margin-bottom:12px }
+  .lesson code,.list.long code { font-size:13px }
+  .lesson bdi,.list.long bdi { font-size:16px }
+  .list.long { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .switch:not(.theme) button { font-size:13px; padding:10px 9px }
+  h2 { font-size:23px }
+  section.guide { margin-top:30px }
+  .explain>div,.teacher article { padding:18px 16px }
+  .shortcuts { font-size:14px; padding:9px 15px }
+  .shortcuts>div { gap:7px }
+  .shortcuts kbd { font-size:12px; padding:3px 5px }
+
+  .teacher article { font-size:15px }
+  li { padding-left:34px }
+  footer { flex-direction:column }
+}
+@media (max-width:365px) {
+  .list { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  nav a { display:none }
+  .counter svg { display:none }
+  #sounds { gap:5px; font-size:13px }
+  #sounds span { gap:4px }
+  .switch:not(.theme) button { padding-inline:6px }
+  .explain>div { padding-inline:12px }
+}
+</style>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.2 9.2 0 1 0 11 11.1Z"/></symbol>
+  <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="3"/><path d="M5.5 9h.2m4.1 0h.2m4 0h.2m4.1 0h.2m-13 3.3h.2m4.1 0h.2m4 0h.2m4.1 0h.2M8 15.5h8"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="identity"><span class="mark" aria-hidden="true" lang="ar">ع</span>Arabizi<span class="dialect">Egyptian Arabic</span></div>
+    <nav aria-label="Keyboard guide">
+      <a href="#shortcuts">Shortcuts</a>
+      <a href="#teacher">Add a word</a>
+      <div class="switch theme" role="group" aria-label="Page appearance">
+        <button data-scheme="light" aria-label="Light theme" title="Light theme" aria-pressed="true"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+        <button data-scheme="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hgroup">
+    <div>
+      <h1>Type in Arabizi</h1>
+      <p>Type the Latin spelling. Press <strong>Space</strong> to accept the highlighted Arabic word.</p>
+    </div>
+    <div class="help"><span>Switch languages</span><kbd>Super</kbd> + <kbd>I</kbd></div>
+  </div>
+  <section class="practice panel" aria-label="Practice Egyptian Arabizi">
+    <div class="stage" id="stage">
+      <div class="stage-head">
+        <div class="counter"><svg aria-hidden="true"><use href="#keyboard"/></svg><span id="category">Number sounds</span><span id="count">1 of 9</span></div>
+        <div class="pager">
+          <button aria-label="Previous example" title="Previous example" id="prev-word"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+          <button aria-label="Next example" title="Next example" id="next-word"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div id="target" class="target" aria-live="polite" aria-atomic="true">
+        <label for="practice-field" class="matchup">
+          <code id="latin" dir="ltr">2oleely</code>
+          <svg viewBox="0 0 58 26" aria-hidden="true"><path d="M2 13h51m-10-10 10 10-10 10"/></svg>
+          <bdi lang="ar" dir="rtl" id="arabic">قوليلي</bdi>
+        </label>
+        <p id="meaning">Tell me</p>
+      </div>
+      <div class="entry">
+        <input id="practice-field" type="text" dir="auto" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+               placeholder="Type 2oleely here" aria-describedby="meaning sounds feedback" maxlength="120">
+        <button id="clear" title="Clear field" aria-label="Clear field"><svg aria-hidden="true"><use href="#x"/></svg></button>
+      </div>
+      <div class="status">
+        <span id="sounds" hidden></span>
+        <span id="feedback" role="status"></span>
+        <button id="continue" hidden>Next word <svg aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+      <div class="tips">
+        <span><kbd>Tab</kbd> Change choice</span>
+        <span><kbd>Space</kbd> Accept</span>
+        <span><kbd>Shift + Space</kbd> Keep Latin</span>
+      </div>
+    </div>
+    <aside class="chooser" aria-label="Choose an example">
+      <div class="switch" role="group" aria-label="Example set">
+        <button data-set="numbers" aria-pressed="true">Numbers</button>
+        <button data-set="everyday" aria-pressed="false">Everyday</button>
+        <button data-set="endings" aria-pressed="false">Endings</button>
+      </div>
+      <div class="list" id="words"></div>
+    </aside>
+  </section>
+  <section id="shortcuts" class="guide">
+    <h2>While you type</h2>
+    <div class="explain panel">
+      <div>
+        <div class="switch" role="group" aria-label="See the keyboard after each action">
+          <button data-step="latin" aria-pressed="true">Typing</button>
+          <button data-step="tab" aria-pressed="false">After Tab</button>
+          <button data-step="commit" aria-pressed="false">After Space</button>
+        </div>
+        <figure>
+          <div class="shot"><img id="sample" width="506" height="128" src="preview/trial-light-latin.png" alt="Latin draft 2oleely with قوليلي highlighted underneath"></div>
+          <figcaption id="caption" aria-live="polite">Your draft stays in Latin letters. The blue highlight shows which word Space will insert.</figcaption>
+        </figure>
+      </div>
+      <dl class="shortcuts">
+        <div><dt>Next suggestion</dt><dd><kbd>Tab</kbd><kbd>→</kbd></dd></div>
+        <div><dt>Previous suggestion</dt><dd><kbd>Shift + Tab</kbd><kbd>←</kbd></dd></div>
+        <div><dt>Accept with a space</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Accept without a space</dt><dd><kbd>Enter</kbd></dd></div>
+        <div><dt>Keep the Latin spelling</dt><dd><kbd>Shift + Space</kbd></dd></div>
+        <div><dt>Edit the draft</dt><dd><kbd>Backspace</kbd></dd></div>
+        <div><dt>Cancel this word</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+    </div>
+    <p class="note">Use <kbd>Super + I</kbd> to switch from the desktop. In Wayland terminals the Latin draft appears in the suggestion row.</p>
+  </section>
+  <section class="teacher panel" id="teacher">
+    <article>
+      <h2>Add a missing word</h2>
+      <p>You can save an Arabic spelling even if it never appeared in the suggestions.</p>
+      <ol>
+        <li>Type a Latin word like <code>eb3atlo</code>. Before pressing Space, use <kbd>F2</kbd> or click <kbd>+</kbd> in the row.</li>
+        <li>Choose a suggestion, paste Arabic, or tap the letters. To write <bdi lang="ar" dir="rtl">ابعتله</bdi> yourself, type <code>ab3tlh</code> inside the editor.</li>
+        <li>Choose <strong>Save &amp; insert</strong> or press <kbd>Enter</kbd>. Your spelling comes first next time.</li>
+      </ol>
+      <p>Try a new nickname like <code>zizoosh</code>. In the editor, type <code>zyzwsh</code> for <bdi lang="ar" dir="rtl">زيزوش</bdi>.</p>
+      <p class="note"><strong>Insert once</strong> leaves your dictionary alone. <strong>Forget</strong> removes a saved choice. <kbd>Esc</kbd> takes you back to the suggestions.</p>
+    </article>
+    <figure>
+      <img id="editor" loading="lazy" width="630" height="580" src="preview/editor-light.png" alt="F2 spelling editor for eb3atlo with ابعتله selected. Each Arabic key displays its Latin shortcut in the corner.">
+    </figure>
+  </section>
+</main>
+<footer class="wrap">
+  <span><svg aria-hidden="true"><use href="#lock"/></svg>Practice stays on this device. Only spellings you save go into your dictionary.</span>
+  <a href="#top">Back to practice ↑</a>
+</footer>
+<script>
+const examples = {
+  "numbers": [
+    ["2oleely","قوليلي","Tell me"],
+    ["so2al","سؤال","A question"],
+    ["eb3atlo","ابعتله","Send it to him"],
+    ["4okran","شكرا","Thank you"],
+    ["5alas","خلاص","That’s it"],
+    ["6ayyeb","طيب","Okay"],
+    ["7abibi","حبيبي","My love"],
+    ["8areeb","غريب","Strange"],
+    ["9a7","صح","Correct"]
+  ],
+  "everyday": [
+    ["2oleely 7aga","قوليلي حاجة","Tell me something"],
+    ["ana felbeit","أنا في البيت","I’m at home"],
+    ["3amel eh?","عامل إيه؟","How are you?"],
+    ["saba7 el fol","صباح الفل","Good morning"],
+    ["7elwaaaa","حلوة","Beautiful"],
+    ["welshoghl","والشغل","And work"],
+    ["elmostashfa","المستشفى","The hospital"],
+    ["5alas mashy","خلاص ماشي","Okay, fine"],
+    ["3andy meeting bokra","عندي meeting بكرة","I have a meeting tomorrow"]
+  ],
+  "endings": [
+    ["eb3atlo","ابعتله","Send it to him"],
+    ["eb3atlha","ابعتلها","Send it to her"],
+    ["eb3atli","ابعتلي","Send it to me"],
+    ["eb3atlena","ابعتلنا","Send it to us"],
+    ["eb3atlhom","ابعتلهم","Send it to them"],
+    ["eb3atholo","ابعتهوله","Send it to him"],
+    ["eb3atholha","ابعتهولها","Send it to her"],
+    ["eb3athaly","ابعتهالي","Send it to me"],
+    ["eb3athomly","ابعتهملي","Send them to me"]
+  ]
+}
+const sounds = {2:"ق",3:"ع",4:"ش",5:"خ",6:"ط",7:"ح",8:"غ",9:"ص"}
+function showLatin(latin) {
+  // A digit's spelling depends on the example. Keep the Arabic word intact
+  // so that emphasizing a digit never disrupts joining or ligatures.
+  const letters = byId("latin"), notes = byId("sounds")
+  letters.replaceChildren()
+  notes.replaceChildren()
+  const digits = new Set(latin.match(/[2-9]/g))
+  for (const part of latin.split(/([2-9])/)) {
+    if (!digits.has(part)) letters.append(part)
+    else {
+      const digit = document.createElement("span")
+      digit.textContent = part
+      letters.append(digit)
+    }
+  }
+  notes.hidden = !digits.size
+  if (digits.size) notes.append(latin.includes(" ") ? "In this phrase" : "In this word")
+  for (const digit of digits) {
+    const pair = document.createElement("span")
+    const key = document.createElement("kbd")
+    const letter = document.createElement("bdi")
+    key.textContent = digit
+    letter.lang = "ar"
+    letter.dir = "rtl"
+    letter.textContent = latin === "so2al" ? "ؤ" : sounds[digit]
+    pair.append(key,"→",letter)
+    notes.append(pair)
+  }
+}
+const titles = {numbers:"Number sounds",everyday:"Everyday Egyptian",endings:"Word endings"}
+const steps = {
+  latin:["Your draft stays in Latin letters. The blue highlight shows which word Space will insert.","Latin draft 2oleely with قوليلي highlighted underneath"],
+  tab:["Tab highlights the next spelling. Your draft stays the same. Shift + Tab takes you back.","The same 2oleely draft with the second Arabic suggestion highlighted"],
+  commit:["Space accepts the first suggestion here. The app now contains the Arabic word followed by a space.","Arabic قوليلي inserted after accepting the first suggestion"]
+}
+const byId = id => document.getElementById(id)
+const group = name => Array.from(document.querySelectorAll('button[data-'+name+']'))
+const value = name => group(name).find(b => b.getAttribute('aria-pressed') === "true").dataset[name]
+function select(name, id) {
+  for (const b of group(name)) b.setAttribute("aria-pressed", String(b.dataset[name] === id))
+}
+function updateGuide() {
+  const scheme = value("scheme"), step = value("step")
+  document.documentElement.dataset.scheme = scheme
+  byId("editor").src = "preview/editor-"+scheme+".png"
+  byId("sample").src = "preview/trial-"+scheme+"-"+step+".png"
+  byId("caption").textContent = steps[step][0]
+  byId("sample").alt = steps[step][1]
+
+
+
+}
+for (const key of ["scheme","step"]) {
+  for (const b of group(key)) b.onclick = () => {
+    select(key, b.dataset[key])
+    updateGuide()
+  }
+}
+select("scheme",matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")
+updateGuide()
+// Compare only the text committed to this field. The installed input method
+// owns composition and selection. No network, clipboard or storage is used.
+const field = byId("practice-field")
+let index = 0
+function feedback() {
+  const text = field.value.trim()
+  const [latin,arabic] = examples[value("set")][index]
+  const match = text === arabic
+  byId("stage").classList.toggle("matched", match)
+  byId("sounds").hidden = text.length > 0 || !byId("sounds").childElementCount
+  byId("continue").hidden = !match
+  byId("feedback").textContent = match ? "✓  Matches the example" :
+    !text || arabic.startsWith(text) ? "" :
+    text === latin ? "Switch to Egyptian Arabizi with your Fcitx shortcut." :
+    /^[a-z0-9' ]+$/i.test(text) && latin.startsWith(text) ? "" :
+    "Try Tab before Space for another spelling."
+}
+function choose(i, focus=true) {
+  const set = value("set"), list = examples[set]
+  index = (i + list.length) % list.length
+  const [latin,arabic,meaning] = list[index]
+  byId("category").textContent = titles[set]
+  byId("count").textContent = (index+1)+" of "+list.length
+  showLatin(latin)
+  byId("arabic").textContent = arabic
+  byId("meaning").textContent = meaning
+  byId("target").classList.toggle("long", latin.length > 9 || latin.includes(" "))
+  field.placeholder = latin.length > 12 ? "Type the example here" : "Type "+latin+" here"
+  select("target", latin)
+  field.value = ""
+  feedback()
+  if (focus) field.focus({preventScroll:false})
+}
+function showSet(set, focus=true) {
+  select("set",set)
+  const list = byId("words")
+  list.replaceChildren()
+  list.classList.toggle("long", set === "everyday")
+  examples[set].forEach(([latin,arabic],i) => {
+    const button = document.createElement("button")
+    button.className = "lesson"
+    button.dataset.target = latin
+    const code = document.createElement("code")
+    code.textContent = latin
+    const word = document.createElement("bdi")
+    word.dir = "rtl"
+    word.lang = "ar"
+    word.textContent = arabic
+    button.append(code,word)
+    button.onclick = () => choose(i)
+    list.append(button)
+  })
+  choose(0,focus)
+}
+for (const b of group("set")) b.onclick = () => showSet(b.dataset.set, false)
+byId("prev-word").onclick = () => choose(index-1)
+byId("next-word").onclick = byId("continue").onclick = () => choose(index+1)
+byId("clear").onclick = () => choose(index)
+field.addEventListener("input",event => { if (!event.isComposing) feedback() })
+field.addEventListener("compositionstart", () => {
+  byId("feedback").textContent = ""
+  byId("sounds").hidden = true
+  byId("stage").classList.remove("matched")
+  byId("continue").hidden = true
+})
+field.addEventListener("compositionend",feedback)
+showSet("numbers",false)
+</script>
+</body>
+</html>

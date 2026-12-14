@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="90" viewBox="0 0 184 90">
+  <title>Felucca at sunset</title>
+  <circle cx="115" cy="39" r="29" fill="#ff9028"/>
+  <g fill="#102659">
+    <path d="M30 55h88l-13 10H52Q39 65 30 55Z"/>
+    <path d="m87 7-3 46H47Z" fill="#154cda"/>
+    <path d="m94 21 17 32H91Z"/>
+    <path d="M82 55 89 1l2 .5L85 55Z"/>
+    <path d="M120 3q9 1 12 7 3-5 13-4-8 2-13 8-3-7-12-11M147 25q6-2 10 2 2-4 11-5-8 4-10 9-5-5-11-6"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="3.5">
+    <path d="M8 67h109m9 0h50M24 74h14m8 0h19m12 0h65M55 81h55" stroke="#154cda"/>
+    <path d="M115 81h16m-53-7h26" stroke="#ff9028"/>
+  </g>
+</svg>
